@@ -1,0 +1,1349 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1e1721;
+  --bg-deep:#17121a;
+  --line:rgba(220,190,200,0.05);
+  --card:#251d29;
+  --card2:#1f1822;
+  --ink:#f1e7eb;
+  --ink-soft:#a893a1;
+  --ink-faint:#5e4f5a;
+  --blueprint:#7a2536;
+  --blueprint-deep:#dd8f9a;
+  --blueprint-wash:#33141a;
+  --steel:#8a9fb0;
+  --steel-wash:#1e262d;
+  --clay:#c98a5e;
+  --clay-wash:#2a1e16;
+  --sage:#93ac7c;
+  --sage-wash:#1c2418;
+  --brass:#c7a55e;
+  --brass-wash:#2b2314;
+  --kuromi:#d97fa8;
+  --kuromi-ink:#0f0a12;
+  --danger:#c17164;
+  --radius:9px;
+}
+*{box-sizing:border-box;}
+.stroot{
+  background-color:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 32px);
+  color:var(--ink);
+  font-family:'JetBrains Mono',monospace;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 18px 70px;}
+.hand{font-family:'Architects Daughter',cursive;}
+
+/* ---- top bar ---- */
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:2px solid var(--blueprint-deep);padding-bottom:14px;margin-bottom:20px;}
+.brand-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blueprint);font-weight:600;}
+.brand-title{font-family:'Architects Daughter',cursive;font-size:34px;color:var(--ink);margin:2px 0 2px;line-height:1;}
+.brand-sub{font-size:11px;color:var(--ink-soft);}
+.clock{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--blueprint-deep);letter-spacing:.05em;margin-top:4px;}
+.clock small{display:block;font-size:9px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;margin-top:1px;}
+
+/* ---- mascot stamp ---- */
+.stamp{width:88px;height:88px;border-radius:50%;border:2px solid var(--kuromi);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);position:relative;flex-shrink:0;transform:rotate(-6deg);}
+.stamp::before{content:'';position:absolute;inset:5px;border:1px dashed var(--kuromi);border-radius:50%;}
+.stamp-emoji{font-size:20px;}
+.stamp-rev{font-size:8px;letter-spacing:.08em;color:var(--kuromi);text-transform:uppercase;margin-top:2px;text-align:center;}
+.mascot-wrap{display:flex;align-items:center;gap:12px;}
+.mascot-text{font-family:'Architects Daughter',cursive;font-size:14px;color:var(--blueprint-deep);max-width:220px;line-height:1.35;}
+.mascot-text b{color:var(--kuromi);}
+.topbar-right{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;}
+
+/* ---- tabs ---- */
+.tabs{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:0;position:relative;top:1px;}
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;background:var(--card2);color:var(--ink-soft);border:1.5px solid var(--blueprint-deep);border-bottom:none;padding:8px 13px 7px;cursor:pointer;transition:.12s;border-radius:10px 10px 0 0;}
+.tab-btn:hover{color:var(--ink);background:var(--blueprint-wash);}
+.tab-btn.active{background:var(--card);color:var(--blueprint-deep);}
+
+/* ---- panels ---- */
+.panelbody{border:1.5px solid var(--blueprint-deep);background:var(--card);padding:20px;margin-bottom:18px;position:relative;border-radius:var(--radius);}
+.panelbody::before,.panelbody::after{content:'';position:absolute;width:9px;height:9px;}
+.panelbody::before{top:-1px;left:-1px;border-top:1.5px solid var(--ink-faint);border-left:1.5px solid var(--ink-faint);}
+.panelbody::after{top:-1px;right:-1px;border-top:1.5px solid var(--ink-faint);border-right:1.5px solid var(--ink-faint);}
+.panel{margin-bottom:0;}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:8px;border-bottom:1px dotted var(--ink-faint);padding-bottom:8px;}
+.panel-title{font-family:'Architects Daughter',cursive;font-size:19px;color:var(--blueprint-deep);}
+.panel-title small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:2px;}
+.hint{font-size:11px;color:var(--ink-soft);}
+
+/* ---- stat grid ---- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--card2);border:1px solid var(--ink-faint);padding:11px 13px;border-radius:var(--radius);}
+.stat-num{font-family:'Architects Daughter',cursive;font-size:26px;color:var(--blueprint);}
+.stat-label{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:1px;}
+
+/* ---- rows ---- */
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--card2);border:1px solid var(--ink-faint);margin-bottom:7px;flex-wrap:wrap;border-radius:var(--radius);}
+.row-main{flex:1;min-width:180px;}
+.row-title{font-size:12.5px;color:var(--ink);font-weight:700;}
+.row-meta{font-size:10.5px;color:var(--ink-soft);margin-top:3px;}
+.tag{display:inline-block;font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;margin-right:5px;border:1px solid;font-weight:700;border-radius:999px;}
+.tag-studio{background:var(--steel-wash);color:var(--steel);border-color:var(--steel);}
+.tag-hw{background:var(--sage-wash);color:var(--sage);border-color:var(--sage);}
+.tag-crit{background:var(--clay-wash);color:var(--clay);border-color:var(--clay);}
+.tag-treat{background:var(--brass-wash);color:var(--brass);border-color:var(--brass);}
+.tag-craving{background:var(--clay-wash);color:var(--clay);border-color:var(--clay);}
+.tag-sm{background:var(--kuromi-ink);color:var(--kuromi);border-color:var(--kuromi);}
+.tag-girls{background:var(--sage-wash);color:var(--sage);border-color:var(--sage);}
+.tag-goout{background:var(--steel-wash);color:var(--steel);border-color:var(--steel);}
+.reward-bar-track{flex:1;height:8px;background:var(--card2);border:1px solid var(--ink-faint);border-radius:999px;overflow:hidden;}
+.reward-bar-fill{height:100%;background:var(--blueprint);}
+.due-soon{color:var(--clay)!important;font-weight:700;}
+.due-ok{color:var(--sage)!important;}
+.row-actions{display:flex;gap:6px;}
+
+/* ---- buttons/inputs ---- */
+button{font-family:'JetBrains Mono',monospace;cursor:pointer;}
+.btn{background:var(--blueprint);color:#f6e6e9;border:1.5px solid var(--blueprint-deep);border-radius:999px;padding:7px 15px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;}
+.btn:hover{background:var(--blueprint-deep);color:var(--bg-deep);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--ink-faint);border-radius:999px;padding:6px 12px;font-size:10.5px;text-transform:uppercase;}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink);}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);border-radius:999px;padding:5px 10px;font-size:10px;text-transform:uppercase;}
+.toggle-btn{background:var(--card2);color:var(--ink-soft);border:1.5px solid var(--ink-faint);border-radius:var(--radius);padding:10px 16px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;flex:1;}
+.toggle-btn.active{background:var(--blueprint-wash);color:var(--blueprint-deep);border-color:var(--blueprint);}
+input,select,textarea{font-family:'JetBrains Mono',monospace;background:var(--bg);border:1px solid var(--ink-faint);color:var(--ink);border-radius:7px;padding:8px 10px;font-size:12px;width:100%;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blueprint);}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px;}
+.field-label{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:4px;display:block;font-weight:700;}
+
+/* ---- paste/upload box ---- */
+.pastebox{border:1.5px dashed var(--blueprint);background:var(--blueprint-wash);color:var(--blueprint-deep);font-size:11px;text-align:center;padding:14px 10px;cursor:text;margin-bottom:8px;min-height:40px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-radius:var(--radius);}
+.pastebox:focus{outline:2px solid var(--blueprint);}
+.pastebox img{max-width:100%;max-height:130px;border:1px solid var(--blueprint-deep);}
+.imgbox-actions{display:flex;gap:8px;justify-content:center;margin-top:2px;}
+
+/* ---- swatch grid ---- */
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.swatch-card{background:var(--card2);border:1px solid var(--ink-faint);overflow:hidden;border-radius:var(--radius);}
+.swatch-color{height:52px;border-bottom:1px solid var(--ink-faint);}
+.swatch-body{padding:9px 11px;}
+.swatch-name{font-size:12px;color:var(--ink);font-weight:700;}
+.swatch-meta{font-size:9.5px;color:var(--ink-faint);margin-top:2px;}
+
+/* ---- brand kit ---- */
+.brand-kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:10px;}
+.brand-asset{background:var(--card2);border:1px solid var(--ink-faint);padding:8px;}
+.brand-asset img{width:100%;display:block;border:1px solid var(--ink-faint);}
+.brand-asset-label{font-size:9.5px;color:var(--ink-faint);margin-top:5px;text-transform:uppercase;letter-spacing:.05em;}
+.hex-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.hex-chip{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--ink-faint);padding:5px 9px;font-size:10.5px;border-radius:999px;}
+.hex-swatch{width:16px;height:16px;border:1px solid var(--ink-faint);flex-shrink:0;}
+
+/* ---- gantt ---- */
+.gantt-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-bottom:7px;}
+.gantt-label{font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gantt-track{position:relative;height:18px;background:var(--card2);border:1px solid var(--ink-faint);}
+.gantt-bar{position:absolute;top:1px;bottom:1px;background:repeating-linear-gradient(135deg,var(--steel),var(--steel) 4px,var(--steel-wash) 4px,var(--steel-wash) 8px);border-radius:5px;}
+.gantt-axis{display:grid;grid-template-columns:150px 1fr;gap:10px;margin-bottom:8px;}
+.gantt-axis-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--ink-faint);}
+
+/* ---- board builder ---- */
+.board-canvas{background:var(--card);border:1.5px solid var(--blueprint-deep);padding:16px;position:relative;margin-bottom:14px;border-radius:var(--radius);}
+.board-canvas .pin{position:absolute;top:-7px;left:18px;width:12px;height:12px;border-radius:50%;background:var(--clay);border:1px solid var(--bg-deep);}
+.board-section{background:var(--card2);border:1px solid var(--ink-faint);padding:10px;margin-bottom:8px;border-radius:var(--radius);}
+.board-section img{max-width:100%;border:1px solid var(--blueprint-deep);margin-top:6px;display:block;}
+
+/* ---- schedule ---- */
+.sched-day{margin-bottom:10px;}
+.sched-day-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blueprint);margin-bottom:5px;font-weight:700;}
+.sched-item{display:flex;justify-content:space-between;background:var(--card2);border:1px solid var(--ink-faint);padding:7px 10px;margin-bottom:5px;font-size:11px;border-radius:7px;}
+
+/* ---- convert ---- */
+.convert-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;}
+.convert-result{font-family:'Architects Daughter',cursive;font-size:18px;color:var(--blueprint);margin-top:6px;}
+
+/* ---- misc ---- */
+.empty{font-size:11.5px;color:var(--ink-faint);padding:14px;text-align:center;border:1px dashed var(--ink-faint);}
+.footer-note{font-size:10.5px;color:var(--ink-soft);text-align:center;margin-top:10px;line-height:1.6;}
+.footer-note b{color:var(--ink);}
+.pet-row{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.pet-bar-track{flex:1;height:7px;background:var(--card2);border:1px solid var(--ink-faint);overflow:hidden;}
+.pet-bar-fill{height:100%;background:var(--brass);}
+.divider-mark{color:var(--ink-faint);font-size:11px;letter-spacing:.4em;margin:14px 0;text-align:center;}
+.checkbox-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft);}
+a.linklike{color:var(--blueprint);text-decoration:none;border-bottom:1px dotted var(--blueprint);}
+.no-print{}
+@media print{
+  .no-print, .topbar, .tabs, .footer-note, button, .form-grid, .pastebox{display:none!important;}
+  .stroot{background:#fff!important;color:#000!important;}
+  .panelbody{border:none!important;}
+  .board-canvas.print-hide{display:none!important;}
+  .board-canvas{border:1px solid #000!important;}
+}
+</style>
+
+<div class="stroot">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <div class="brand-eyebrow">studio log — interior architecture</div>
+      <div class="brand-title" style="display:flex;align-items:center;gap:8px;">
+        the drafting desk
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;">
+          <path d="M20 34 C20 24, 20 18, 20 8" stroke="var(--sage)" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M20 12 C16 10, 13 11, 12 15 C16 16, 19 15, 20 12Z" fill="var(--blueprint)" opacity="0.85"/>
+          <path d="M20 12 C24 10, 27 11, 28 15 C24 16, 21 15, 20 12Z" fill="var(--blueprint-deep)" opacity="0.85"/>
+          <path d="M20 20 C17 18, 15 19, 14 22 C17 23, 19 22, 20 20Z" fill="var(--clay)" opacity="0.75"/>
+          <path d="M20 20 C23 18, 25 19, 26 22 C23 23, 21 22, 20 20Z" fill="var(--brass)" opacity="0.75"/>
+          <circle cx="20" cy="9" r="2.6" fill="var(--kuromi)"/>
+        </svg>
+      </div>
+      <div class="brand-sub" id="dateLine">—</div>
+      <div class="clock" id="liveClock">--:--<small>local time</small></div>
+    </div>
+    <div class="topbar-right">
+      <div class="mascot-wrap">
+        <div class="mascot-text" id="mascotText">loading your desk...</div>
+        <div class="stamp"><div class="stamp-emoji" id="mascotEmoji">🦜</div><div class="stamp-rev" id="mascotRev">rev. 0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="panelbody"><div id="tabContent"></div></div>
+
+  <div class="footer-note no-print">
+    everything here saves to <b>your own</b> private log — nothing syncs anywhere else.<br/>
+    open <b>alerts</b> for the phone push notification setup.
+  </div>
+
+</div>
+</div>
+
+<script>
+/* ---------------- storage helpers ---------------- */
+async function loadKey(key, fallback){
+  try{ const r = await window.storage.get(key, false); return r ? JSON.parse(r.value) : fallback; }
+  catch(e){ return fallback; }
+}
+async function saveKey(key, value){
+  try{ await window.storage.set(key, JSON.stringify(value), false); }
+  catch(e){ console.error('save failed', key, e); }
+}
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function daysUntil(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr+'T00:00:00');
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((d-now)/86400000);
+}
+function fmtDue(dateStr){
+  const n = daysUntil(dateStr);
+  if(n===null) return {text:'no date', cls:''};
+  if(n<0) return {text:`${Math.abs(n)}d overdue`, cls:'due-soon'};
+  if(n===0) return {text:'due today', cls:'due-soon'};
+  if(n<=3) return {text:`due in ${n}d`, cls:'due-soon'};
+  return {text:`due in ${n}d`, cls:'due-ok'};
+}
+
+/* ---------------- live clock ---------------- */
+function tickClock(){
+  const el = document.getElementById('liveClock');
+  if(!el) return;
+  const now = new Date();
+  const t = now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  el.innerHTML = t + '<small>local time</small>';
+}
+setInterval(tickClock, 1000);
+
+/* ---------------- image input helper (paste + upload) ---------------- */
+function wireImageInput(boxEl, fileInputEl, previewImgEl, placeholderEl, clearBtnEl, onChange){
+  if(!boxEl) return;
+  function handleFile(blob){
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      previewImgEl.src = ev.target.result;
+      previewImgEl.style.display='block';
+      if(placeholderEl) placeholderEl.style.display='none';
+      if(clearBtnEl) clearBtnEl.style.display='inline-block';
+      onChange(ev.target.result);
+    };
+    reader.readAsDataURL(blob);
+  }
+  boxEl.addEventListener('paste', (e)=>{
+    const items = (e.clipboardData || window.clipboardData).items;
+    for(const item of items){
+      if(item.type.indexOf('image')===0){ handleFile(item.getAsFile()); e.preventDefault(); break; }
+    }
+  });
+  if(fileInputEl){
+    fileInputEl.addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(f) handleFile(f);
+    });
+  }
+  if(clearBtnEl) clearBtnEl.addEventListener('click', ()=>{
+    previewImgEl.src=''; previewImgEl.style.display='none';
+    if(placeholderEl) placeholderEl.style.display='block';
+    clearBtnEl.style.display='none';
+    if(fileInputEl) fileInputEl.value='';
+    onChange(null);
+  });
+}
+
+/* ---------------- state ---------------- */
+let STATE = {
+  assignments: [], materials: [], renders: [], boards: [],
+  portfolio: {pieces:[], posts:[]}, budget: [], schedule: [], contacts: [],
+  grades: [], printqueue: [], games: {matchBest:null, petalHigh:0}, rewards: [], workouts: [],
+  meta: {points:0, streak:0, lastLog:null}
+};
+let pendingRenderImg = null;
+let pendingBoardImg = {};
+let a_type_val = 'studio';
+
+/* play tab state */
+let playGame = 'match';
+const SWATCH_COLORS = ['#7a2536','#93ac7c','#c98a5e','#c7a55e','#d97fa8','#8a9fb0'];
+let matchDeck = [], matchFlipped = [], matchMoves = 0, matchLock = false, matchWon = false;
+let petalRAF=null, petalIntervalId=null, petalTimerId=null, petalRunning=false;
+let petalScore=0, petalTimeLeft=30, petalBasketX=140, petalItems=[];
+let doodleColor = '#7a2536', doodleDrawing = false;
+let pomoSeconds = 25*60, pomoDuration = 25*60, pomoRunning = false, pomoTimer = null;
+function pomoFormat(){ const m=Math.floor(pomoSeconds/60), s=pomoSeconds%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+function pomoUpdateDisplay(){ const el=document.getElementById('pomo_display'); if(el) el.textContent = pomoFormat(); const btn=document.getElementById('pomo_start'); if(btn) btn.textContent = pomoRunning?'pause':'start'; }
+function pomoTick(){
+  pomoSeconds = Math.max(0, pomoSeconds-1);
+  pomoUpdateDisplay();
+  if(pomoSeconds<=0){ clearInterval(pomoTimer); pomoTimer=null; pomoRunning=false; pomoUpdateDisplay(); }
+}
+
+const TABS = [
+  {id:'dash', label:'DASH'},{id:'assignments', label:'ASSIGNMENTS'},{id:'timeline', label:'TIMELINE'},
+  {id:'materials', label:'MATERIALS'},{id:'renders', label:'LOGS'},{id:'boards', label:'BOARDS'},
+  {id:'portfolio', label:'PORTFOLIO'},{id:'budget', label:'BUDGET'},{id:'rewards', label:'REWARDS ✿'},{id:'play', label:'PLAY ✿'},{id:'alerts', label:'ALERTS'},
+];
+let activeTab = 'dash';
+
+async function boot(){
+  document.getElementById('dateLine').textContent = new Date().toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  tickClock();
+  STATE.assignments = await loadKey('assignments', []);
+  STATE.materials   = await loadKey('materials', []);
+  STATE.renders     = await loadKey('renders', []);
+  STATE.boards      = await loadKey('boards', []);
+  STATE.portfolio   = await loadKey('portfolio', {pieces:[], posts:[]});
+  STATE.budget      = await loadKey('budget', []);
+  STATE.schedule    = await loadKey('schedule', []);
+  STATE.contacts    = await loadKey('contacts', []);
+  STATE.grades      = await loadKey('grades', []);
+  STATE.printqueue  = await loadKey('printqueue', []);
+  STATE.games       = await loadKey('games', {matchBest:null, petalHigh:0});
+  STATE.rewards     = await loadKey('rewards', []);
+  STATE.workouts    = await loadKey('workouts', []);
+  STATE.meta        = await loadKey('meta', {points:0, streak:0, lastLog:null});
+  renderTabs(); renderMascot(); renderTab();
+}
+
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  el.innerHTML = TABS.map(t => `<button class="tab-btn ${t.id===activeTab?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('');
+  el.querySelectorAll('.tab-btn').forEach(b=>{ b.onclick = ()=>{ activeTab=b.dataset.tab; renderTabs(); renderTab(); }; });
+}
+
+function bump(points){
+  STATE.meta.points = (STATE.meta.points||0)+points;
+  const today = todayISO();
+  if(STATE.meta.lastLog !== today){
+    const y = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    STATE.meta.streak = (STATE.meta.lastLog===y) ? (STATE.meta.streak||0)+1 : 1;
+    STATE.meta.lastLog = today;
+  }
+  saveKey('meta', STATE.meta); renderMascot();
+}
+
+function renderMascot(){
+  const soonCount = STATE.assignments.filter(a=>{ const n=daysUntil(a.due); return n!==null && n<=3 && a.status!=='done'; }).length;
+  const emoji = document.getElementById('mascotEmoji');
+  const text = document.getElementById('mascotText');
+  const rev = document.getElementById('mascotRev');
+  rev.textContent = 'rev. '+(STATE.meta.streak||0);
+  if(soonCount>0){ emoji.textContent = '🖤'; text.innerHTML = `<b>${soonCount} thing${soonCount>1?'s':''}</b> due within 3 days — the desk is judging your time management.`; }
+  else if((STATE.meta.streak||0) >= 3){ emoji.textContent = '🌸🦜'; text.innerHTML = `${STATE.meta.streak}-day log streak. drafting table's in order.`; }
+  else { emoji.textContent = '🦜'; text.innerHTML = `desk's clear — log something to feed the streak.`; }
+}
+
+function renderTab(){
+  if(petalIntervalId){ clearInterval(petalIntervalId); petalIntervalId=null; }
+  if(petalRAF){ cancelAnimationFrame(petalRAF); petalRAF=null; }
+  if(petalTimerId){ clearInterval(petalTimerId); petalTimerId=null; }
+  petalRunning=false;
+  const map = {dash:tabDash, assignments:tabAssignments, timeline:tabTimeline, materials:tabMaterials, renders:tabRenders, boards:tabBoards, portfolio:tabPortfolio, budget:tabBudget, rewards:tabRewards, play:tabPlay, alerts:tabAlerts};
+  document.getElementById('tabContent').innerHTML = map[activeTab]();
+  wireTab();
+}
+
+/* ================= DASH ================= */
+const DAYS = ['mon','tue','wed','thu','fri','sat','sun'];
+function tabDash(){
+  const upcoming = [...STATE.assignments].filter(a=>a.status!=='done')
+    .sort((a,b)=> (daysUntil(a.due)??999) - (daysUntil(b.due)??999)).slice(0,5);
+  const studioCount = STATE.assignments.filter(a=>a.type==='studio' && a.status!=='done').length;
+  const hwCount = STATE.assignments.filter(a=>a.type==='homework' && a.status!=='done').length;
+  const portfolioReady = STATE.portfolio.pieces.filter(p=>p.ready).length;
+  return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${studioCount}</div><div class="stat-label">open studio projects</div></div>
+      <div class="stat-card"><div class="stat-num">${hwCount}</div><div class="stat-label">open assignments</div></div>
+      <div class="stat-card"><div class="stat-num">${STATE.renders.length}</div><div class="stat-label">logs on file</div></div>
+      <div class="stat-card"><div class="stat-num">${portfolioReady}</div><div class="stat-label">portfolio-ready</div></div>
+    </div>
+    <div class="panel-head"><div class="panel-title">next up<small>closest deadlines first</small></div></div>
+    ${upcoming.length? upcoming.map(a=>{
+      const d = fmtDue(a.due);
+      return `<div class="row">
+        <div class="row-main">
+          <span class="tag ${a.type==='studio'?'tag-studio': a.critique?'tag-crit':'tag-hw'}">${a.critique?'critique':a.type}</span>
+          <span class="row-title">${escapeHtml(a.title)}</span>
+          <div class="row-meta">${escapeHtml(a.course||'')} ${a.stage? '· stage: '+escapeHtml(a.stage):''}</div>
+        </div>
+        <div class="${d.cls}" style="font-size:11px;">${d.text}</div>
+      </div>`;
+    }).join('') : `<div class="empty">nothing logged yet — add something in ASSIGNMENTS</div>`}
+
+    <div class="divider-mark">✿ ⚘ ✿ ⚘ ✿</div>
+    <div class="panel-head"><div class="panel-title">workouts<small>${STATE.workouts.filter(w=>daysUntil(w.date)!==null && daysUntil(w.date)>-7).length} this week</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">date</span><input id="wo_date" type="date" value="${todayISO()}"/></div>
+      <div><span class="field-label">activity</span><input id="wo_activity" placeholder="e.g. gym, run, pilates"/></div>
+      <div><span class="field-label">duration (min)</span><input id="wo_duration" type="number" placeholder="45"/></div>
+    </div>
+    <button class="btn" id="wo_add">+ log workout</button>
+    ${STATE.workouts.length? STATE.workouts.slice(0,5).map(w=>`
+      <div class="row"><div class="row-main"><span class="row-title">${escapeHtml(w.activity||'workout')}</span><div class="row-meta">${w.date||''} ${w.duration? '· '+w.duration+' min':''}</div></div><button class="btn-danger" data-delwo="${w.id}">del</button></div>
+    `).join('') : `<div class="empty">no workouts logged yet</div>`}
+
+    <div class="divider-mark">✿ ⚘ ✿ ⚘ ✿</div>
+    <div class="panel-head"><div class="panel-title">weekly schedule<small>classes, studio hours, reviews</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">day</span><select id="sc_day">${DAYS.map(d=>`<option value="${d}">${d}</option>`).join('')}</select></div>
+      <div><span class="field-label">time</span><input id="sc_time" placeholder="e.g. 10:00 am"/></div>
+      <div><span class="field-label">course</span><input id="sc_course" placeholder="e.g. studio crit"/></div>
+      <div><span class="field-label">location</span><input id="sc_loc" placeholder="room / building"/></div>
+    </div>
+    <button class="btn" id="sc_add">+ add to schedule</button>
+    ${DAYS.map(d=>{
+      const items = STATE.schedule.filter(s=>s.day===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+      if(!items.length) return '';
+      return `<div class="sched-day"><div class="sched-day-label">${d}</div>
+        ${items.map(s=>`<div class="sched-item"><span>${escapeHtml(s.time||'')} — ${escapeHtml(s.course||'')} ${s.loc?'· '+escapeHtml(s.loc):''}</span><button class="btn-danger" data-delsc="${s.id}">del</button></div>`).join('')}
+      </div>`;
+    }).join('') || `<div class="empty">no classes on the schedule yet</div>`}
+
+    <div class="divider-mark">✿ ⚘ ✿ ⚘ ✿</div>
+    <div class="panel-head"><div class="panel-title">focus timer<small>studio work sessions</small></div></div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="stat-num" id="pomo_display" style="font-size:32px;">25:00</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-ghost" id="pomo_25">25</button>
+        <button class="btn-ghost" id="pomo_5">5</button>
+        <button class="btn" id="pomo_start">start</button>
+        <button class="btn-ghost" id="pomo_reset">reset</button>
+      </div>
+    </div>
+
+    <div class="divider-mark">✿ ⚘ ✿ ⚘ ✿</div>
+    <div class="panel-head"><div class="panel-title">quick convert<small>because specs live in both worlds</small></div></div>
+    <div class="convert-row">
+      <div><span class="field-label">feet + inches</span><div style="display:flex;gap:6px;"><input id="cv_ft" type="number" placeholder="ft" style="width:70px;"/><input id="cv_in" type="number" placeholder="in" style="width:70px;"/></div></div>
+      <div><span class="field-label">or centimeters</span><input id="cv_cm" type="number" placeholder="cm"/></div>
+    </div>
+    <div class="convert-result" id="cv_result">—</div>
+
+    <div class="divider-mark">✿ ⚘ ✿ ⚘ ✿</div>
+    <div class="panel-head"><div class="panel-title">desk status<small>streak &amp; points</small></div></div>
+    <div class="pet-row">
+      <div style="font-size:20px;">🦜</div>
+      <div style="flex:1;">
+        <div class="pet-bar-track"><div class="pet-bar-fill" style="width:${Math.min(100,(STATE.meta.points||0))}%;"></div></div>
+        <div class="hint" style="margin-top:5px;">${STATE.meta.points||0} pts · ${STATE.meta.streak||0} day streak</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ================= ASSIGNMENTS ================= */
+const STAGES = ['concept','schematic design','design development','construction docs','presentation','model/render','submitted'];
+function tabAssignments(){
+  const items = [...STATE.assignments].sort((a,b)=> (daysUntil(a.due)??999)-(daysUntil(b.due)??999));
+  return `
+    <div class="panel-head"><div class="panel-title">log new<small>pick which kind, then fill in the details</small></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button class="toggle-btn ${a_type_val==='studio'?'active':''}" id="a_type_studio">studio project</button>
+      <button class="toggle-btn ${a_type_val==='homework'?'active':''}" id="a_type_hw">assignment / reading</button>
+    </div>
+    <div class="form-grid">
+      <div><span class="field-label">title</span><input id="a_title" placeholder="e.g. adaptive reuse studio — phase 2"/></div>
+      <div><span class="field-label">course</span><input id="a_course" placeholder="e.g. INT ARCH 340"/></div>
+      <div id="a_stage_wrap" style="${a_type_val==='studio'?'':'display:none;'}"><span class="field-label">stage</span><select id="a_stage"><option value="">—</option>${STAGES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div>
+      <div><span class="field-label">due date</span><input id="a_due" type="date"/></div>
+    </div>
+    <div class="checkbox-row" style="margin-bottom:8px;"><input type="checkbox" id="a_crit" style="width:auto;"/> this is a critique / jury / review</div>
+    <button class="btn" id="a_add">+ add to tracker</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">everything open<small>${items.filter(i=>i.status!=='done').length} active</small></div></div>
+    ${items.length? items.map(a=>{
+      const d = fmtDue(a.due);
+      return `<div class="row" style="${a.status==='done'?'opacity:.45;':''}">
+        <div class="row-main">
+          <span class="tag ${a.type==='studio'?'tag-studio': a.critique?'tag-crit':'tag-hw'}">${a.critique?'critique':a.type}</span>
+          <span class="row-title">${escapeHtml(a.title)}</span>
+          <div class="row-meta">${escapeHtml(a.course||'')} ${a.stage?' · '+escapeHtml(a.stage):''} ${a.due?' · '+a.due:''}</div>
+        </div>
+        <div class="${d.cls}" style="font-size:11px;">${a.status==='done'?('done'+(a.bonusEarned? ' · +'+a.bonusEarned+' early pts':'')):d.text}</div>
+        <div class="row-actions">
+          ${a.status!=='done'?`<button class="btn-ghost" data-done="${a.id}">mark done</button>`:''}
+          <button class="btn-danger" data-del="${a.id}">del</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty">no assignments logged yet</div>`}
+  `;
+}
+
+/* ================= TIMELINE ================= */
+const GRADE_POINTS = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D':1.0,'F':0.0};
+function tabTimeline(){
+  const studios = STATE.assignments.filter(a=>a.type==='studio' && a.due);
+  const ganttHtml = studios.length? `
+    <div class="panel-head"><div class="panel-title">semester gantt<small>studio projects only</small></div></div>
+    ${(()=>{
+      const now = new Date(); now.setHours(0,0,0,0);
+      const dates = studios.map(s=>new Date(s.due+'T00:00:00'));
+      const minD = new Date(Math.min(now, ...dates));
+      const maxD = new Date(Math.max(...dates));
+      const span = Math.max(1,(maxD-minD)/86400000);
+      return `<div class="gantt-axis"><div></div><div class="gantt-axis-labels"><span>${minD.toDateString().slice(4,10)}</span><span>today</span><span>${maxD.toDateString().slice(4,10)}</span></div></div>
+      ${studios.map(s=>{
+        const due = new Date(s.due+'T00:00:00');
+        const pos = Math.min(96,((due-minD)/86400000/span)*100);
+        return `<div class="gantt-row">
+          <div class="gantt-label" title="${escapeHtml(s.title)}">${escapeHtml(s.title)}</div>
+          <div class="gantt-track"><div class="gantt-bar" style="left:0%; width:${Math.max(2,pos)}%;"></div></div>
+        </div>`;
+      }).join('')}
+      <div class="hint" style="margin-top:8px;">bar length = time from today until due date.</div>`;
+    })()}
+  ` : `<div class="panel-head"><div class="panel-title">semester gantt<small>studio projects only</small></div></div><div class="empty">add studio projects with due dates to see the semester timeline</div>`;
+
+  const totalPts = STATE.grades.reduce((s,g)=> s+(GRADE_POINTS[g.grade]||0)*(parseFloat(g.credits)||0), 0);
+  const totalCredits = STATE.grades.reduce((s,g)=> s+(parseFloat(g.credits)||0), 0);
+  const gpa = totalCredits? (totalPts/totalCredits).toFixed(2) : '—';
+
+  return ganttHtml + `
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">grades &amp; gpa<small>weighted by credit hours</small></div></div>
+    <div class="stat-card" style="max-width:160px;margin-bottom:14px;"><div class="stat-num">${gpa}</div><div class="stat-label">current gpa</div></div>
+    <div class="form-grid">
+      <div><span class="field-label">course</span><input id="g_course" placeholder="e.g. INT ARCH 340"/></div>
+      <div><span class="field-label">grade</span><select id="g_grade">${Object.keys(GRADE_POINTS).map(k=>`<option value="${k}">${k}</option>`).join('')}</select></div>
+      <div><span class="field-label">credit hours</span><input id="g_credits" type="number" step="0.5" placeholder="e.g. 3"/></div>
+    </div>
+    <button class="btn" id="g_add">+ add grade</button>
+    ${STATE.grades.length? STATE.grades.map(g=>`
+      <div class="row">
+        <div class="row-main"><span class="row-title">${escapeHtml(g.course)}</span><div class="row-meta">${g.credits||0} credit hrs</div></div>
+        <div class="stat-num" style="font-size:16px;">${escapeHtml(g.grade)}</div>
+        <button class="btn-danger" data-delg="${g.id}">del</button>
+      </div>`).join('') : `<div class="empty" style="margin-top:10px;">no grades logged yet</div>`}
+  `;
+}
+
+/* ================= MATERIALS ================= */
+function tabMaterials(){
+  return `
+    <div class="panel-head"><div class="panel-title">add swatch<small>finish, fabric, material</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">name</span><input id="m_name" placeholder="e.g. white oak veneer"/></div>
+      <div><span class="field-label">category</span><input id="m_cat" placeholder="e.g. flooring, textile, finish"/></div>
+      <div><span class="field-label">color (hex or name)</span><input id="m_color" placeholder="#d8c3a5"/></div>
+      <div><span class="field-label">project</span><input id="m_project" placeholder="which project"/></div>
+    </div>
+    <input id="m_notes" placeholder="notes — sourced from, cost, texture..." style="margin-bottom:8px;"/>
+    <button class="btn" id="m_add">+ add swatch</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">library<small>${STATE.materials.length} swatches</small></div></div>
+    ${STATE.materials.length? `<div class="swatch-grid">${STATE.materials.map(m=>`
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:${escapeAttr(m.color||'#333')};"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">${escapeHtml(m.name)}</div>
+          <div class="swatch-meta">${escapeHtml(m.category||'')}${m.project? ' · '+escapeHtml(m.project):''}</div>
+          <button class="btn-danger" style="margin-top:6px;" data-delm="${m.id}">del</button>
+        </div>
+      </div>`).join('')}</div>` : `<div class="empty">no swatches logged yet</div>`}
+
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">vendors &amp; contacts<small>suppliers, professors, showrooms, contractors</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">name</span><input id="ct_name" placeholder="e.g. downtown tile showroom"/></div>
+      <div><span class="field-label">role</span><input id="ct_role" placeholder="e.g. tile supplier, professor"/></div>
+      <div><span class="field-label">contact</span><input id="ct_contact" placeholder="phone / email"/></div>
+    </div>
+    <button class="btn" id="ct_add">+ add contact</button>
+    ${STATE.contacts.length? STATE.contacts.map(c=>`
+      <div class="row">
+        <div class="row-main"><span class="row-title">${escapeHtml(c.name)}</span><div class="row-meta">${escapeHtml(c.role||'')} ${c.contact?' · '+escapeHtml(c.contact):''}</div></div>
+        <button class="btn-danger" data-delct="${c.id}">del</button>
+      </div>`).join('') : `<div class="empty" style="margin-top:10px;">no contacts saved yet</div>`}
+  `;
+}
+
+/* ================= LOGS / RENDERS ================= */
+function tabRenders(){
+  return `
+    <div class="panel-head"><div class="panel-title">new log entry<small>screenshot from clipboard or photo upload</small></div></div>
+    <div class="pastebox" id="r_pastebox" tabindex="0">
+      <span id="r_placeholder">click, then <b>ctrl+v</b> to paste a screenshot — or upload below</span>
+      <img id="r_preview" style="display:none;"/>
+      <div class="imgbox-actions">
+        <label class="btn-ghost" style="cursor:pointer;">upload photo<input type="file" accept="image/*" id="r_file" style="display:none;"/></label>
+        <button class="btn-ghost clearimg" id="r_clear" style="display:none;">clear image</button>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div><span class="field-label">title</span><input id="r_title" placeholder="e.g. lobby — final render v3"/></div>
+      <div><span class="field-label">project</span><input id="r_project" placeholder="project name"/></div>
+      <div><span class="field-label">room type</span><input id="r_room" placeholder="e.g. lobby, kitchen, retail"/></div>
+      <div><span class="field-label">style</span><input id="r_style" placeholder="e.g. japandi, art deco"/></div>
+      <div><span class="field-label">version</span><input id="r_version" placeholder="v1, v2, final..."/></div>
+      <div><span class="field-label">or paste a link instead</span><input id="r_url" placeholder="https://..."/></div>
+    </div>
+    <button class="btn" id="r_add">+ log it</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">log<small>${STATE.renders.length} entries</small></div></div>
+    ${STATE.renders.length? STATE.renders.map(r=>`
+      <div class="row">
+        <div class="row-main">
+          <span class="row-title">${escapeHtml(r.title)}</span>
+          <div class="row-meta">${escapeHtml(r.project||'')} ${r.room?' · '+escapeHtml(r.room):''} ${r.style?' · '+escapeHtml(r.style):''} ${r.version?' · '+escapeHtml(r.version):''}</div>
+          ${r.image?`<img src="${escapeAttr(r.image)}" style="max-width:220px;border:1px solid var(--blueprint-deep);margin-top:6px;display:block;"/>`:
+            r.url?`<div class="row-meta"><a class="linklike" href="${escapeAttr(r.url)}" target="_blank">view image</a></div>`:''}
+        </div>
+        <button class="btn-danger" data-delr="${r.id}">del</button>
+      </div>`).join('') : `<div class="empty">no logs yet</div>`}
+
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">print &amp; plot queue<small>large-format turnaround is easy to forget</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">item</span><input id="pq_item" placeholder="e.g. board 1 — 24x36 plot"/></div>
+      <div><span class="field-label">project</span><input id="pq_project" placeholder="project name"/></div>
+      <div><span class="field-label">needed by</span><input id="pq_date" type="date"/></div>
+    </div>
+    <button class="btn" id="pq_add">+ add to queue</button>
+    ${STATE.printqueue.length? STATE.printqueue.map(q=>{
+      const d = fmtDue(q.date);
+      return `<div class="row" style="${q.status==='done'?'opacity:.45;':''}">
+        <div class="row-main"><span class="row-title">${escapeHtml(q.item)}</span><div class="row-meta">${escapeHtml(q.project||'')}</div></div>
+        <div class="${d.cls}" style="font-size:11px;">${q.status==='done'?'printed':d.text}</div>
+        <div class="row-actions">
+          ${q.status!=='done'?`<button class="btn-ghost" data-doneq="${q.id}">mark printed</button>`:''}
+          <button class="btn-danger" data-delq="${q.id}">del</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty">nothing queued</div>`}
+  `;
+}
+
+/* ================= BOARDS ================= */
+function tabBoards(){
+  return `
+    <div class="panel-head"><div class="panel-title">new board<small>studio crit board or client deck</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">title</span><input id="b_title" placeholder="e.g. midterm review board"/></div>
+      <div><span class="field-label">project</span><input id="b_project" placeholder="must match project name used in materials/logs to auto-build"/></div>
+      <div><span class="field-label">type</span><select id="b_type"><option value="crit">studio crit board</option><option value="deck">client presentation deck</option></select></div>
+    </div>
+    <button class="btn" id="b_add">+ create board</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">boards<small>${STATE.boards.length} total</small></div></div>
+    ${STATE.boards.length? STATE.boards.map(b=>`
+      <div class="board-canvas" data-board="${b.id}">
+        <div class="pin"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <div><span class="tag ${b.type==='crit'?'tag-crit':'tag-studio'}">${b.type==='crit'?'crit board':'deck'}</span> <b class="hand" style="font-size:16px;">${escapeHtml(b.title)}</b> <span class="hint">${escapeHtml(b.project||'')}</span></div>
+          <div class="row-actions no-print">
+            <button class="btn-ghost" data-autobuild="${b.id}">auto-build from project</button>
+            <button class="btn-ghost" data-print="${b.id}">print / export</button>
+            <button class="btn-danger" data-delb="${b.id}">del board</button>
+          </div>
+        </div>
+        ${(b.sections||[]).map((s,i)=>`
+          <div class="board-section">
+            <div style="display:flex;justify-content:space-between;"><b style="font-size:12px;">${escapeHtml(s.heading)}</b><button class="btn-danger no-print" data-delsec="${b.id}:${i}">x</button></div>
+            <div class="hint" style="margin-top:4px;white-space:pre-line;">${escapeHtml(s.content||'')}</div>
+            ${s.imageUrl?`<img src="${escapeAttr(s.imageUrl)}"/>`:''}
+          </div>`).join('')}
+        <div class="pastebox no-print" id="bp_${b.id}" tabindex="0" style="margin-top:8px;">
+          <span id="bp_ph_${b.id}">optional: click + ctrl+v, or upload, an image for the next section</span>
+          <img id="bp_img_${b.id}" style="display:none;"/>
+          <div class="imgbox-actions">
+            <label class="btn-ghost" style="cursor:pointer;">upload photo<input type="file" accept="image/*" id="bp_file_${b.id}" style="display:none;"/></label>
+            <button class="btn-ghost clearimg" id="bp_clear_${b.id}" style="display:none;">clear image</button>
+          </div>
+        </div>
+        <div class="form-grid no-print" style="margin-top:6px;">
+          <input placeholder="section heading" data-sh="${b.id}"/>
+          <input placeholder="notes / content" data-sc="${b.id}"/>
+        </div>
+        <button class="btn-ghost no-print" data-addsec="${b.id}">+ add section</button>
+      </div>
+    `).join('') : `<div class="empty">no boards yet — create one above</div>`}
+  `;
+}
+
+/* ================= PORTFOLIO ================= */
+function tabPortfolio(){
+  return `
+    <div class="panel-head"><div class="panel-title">brand colors<small>studio@merna — reference only, no images stored</small></div></div>
+    <div class="hex-row">
+      <div class="hex-chip"><div class="hex-swatch" style="background:#FAF503;"></div>#FAF503 yellow</div>
+      <div class="hex-chip"><div class="hex-swatch" style="background:#FE2A05;"></div>#FE2A05 red</div>
+      <div class="hex-chip"><div class="hex-swatch" style="background:#39F901;"></div>#39F901 neon green</div>
+      <div class="hex-chip"><div class="hex-swatch" style="background:#FF8A00;"></div>#FF8A00 bird orange</div>
+    </div>
+    <div class="hint" style="margin-top:8px;">sampled straight from your logo files — pull these hex codes for any post, story cover, or slide accent so everything stays on-brand.</div>
+
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">portfolio pieces<small>track what's actually postable</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">project title</span><input id="p_title" placeholder="e.g. adaptive reuse — final"/></div>
+      <div><span class="field-label">notes</span><input id="p_notes" placeholder="needs better photos, etc."/></div>
+    </div>
+    <button class="btn" id="p_add">+ add piece</button>
+    ${STATE.portfolio.pieces.length? STATE.portfolio.pieces.map(p=>`
+      <div class="row">
+        <div class="row-main">
+          <span class="row-title">${escapeHtml(p.title)}</span>
+          <div class="row-meta">${escapeHtml(p.notes||'')}</div>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" ${p.ready?'checked':''} data-ready="${p.id}" style="width:auto;"/> ready</label>
+        <button class="btn-danger" data-delp="${p.id}">del</button>
+      </div>`).join('') : `<div class="empty" style="margin-top:10px;">no pieces logged</div>`}
+
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">content calendar<small>keep the socials fed</small></div></div>
+    <div class="form-grid">
+      <div><span class="field-label">platform</span><input id="s_platform" placeholder="instagram, tiktok, behance..."/></div>
+      <div><span class="field-label">post idea</span><input id="s_idea" placeholder="e.g. before/after reel of studio model"/></div>
+      <div><span class="field-label">target date</span><input id="s_date" type="date"/></div>
+    </div>
+    <button class="btn" id="s_add">+ add to calendar</button>
+    ${STATE.portfolio.posts.length? STATE.portfolio.posts.map(p=>{
+      const d = fmtDue(p.date);
+      return `<div class="row">
+        <div class="row-main"><span class="row-title">${escapeHtml(p.idea)}</span><div class="row-meta">${escapeHtml(p.platform||'')}</div></div>
+        <div class="${d.cls}" style="font-size:11px;">${p.date? d.text : 'no date'}</div>
+        <button class="btn-danger" data-dels="${p.id}">del</button>
+      </div>`;
+    }).join('') : `<div class="empty" style="margin-top:10px;">nothing scheduled — a finished, unposted project is a wasted flex</div>`}
+  `;
+}
+
+/* ================= BUDGET ================= */
+function tabBudget(){
+  const total = STATE.budget.reduce((s,b)=>s+(parseFloat(b.cost)||0),0);
+  return `
+    <div class="panel-head"><div class="panel-title">supply spend<small>models, prints, samples, software</small></div></div>
+    <div class="stat-card" style="max-width:200px;margin-bottom:14px;"><div class="stat-num">$${total.toFixed(2)}</div><div class="stat-label">logged total</div></div>
+    <div class="form-grid">
+      <div><span class="field-label">item</span><input id="bu_item" placeholder="e.g. large format plotting"/></div>
+      <div><span class="field-label">project</span><input id="bu_project" placeholder="project name"/></div>
+      <div><span class="field-label">category</span><input id="bu_cat" placeholder="printing, model, software..."/></div>
+      <div><span class="field-label">cost</span><input id="bu_cost" type="number" step="0.01" placeholder="0.00"/></div>
+    </div>
+    <button class="btn" id="bu_add">+ log expense</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">log<small>${STATE.budget.length} entries</small></div></div>
+    ${STATE.budget.length? STATE.budget.map(b=>`
+      <div class="row">
+        <div class="row-main"><span class="row-title">${escapeHtml(b.item)}</span><div class="row-meta">${escapeHtml(b.project||'')} ${b.category?' · '+escapeHtml(b.category):''}</div></div>
+        <div>$${parseFloat(b.cost||0).toFixed(2)}</div>
+        <button class="btn-danger" data-delbu="${b.id}">del</button>
+      </div>`).join('') : `<div class="empty">nothing logged yet</div>`}
+  `;
+}
+
+/* ================= REWARDS ================= */
+const REWARD_TYPES = {
+  treat: {label:'self-treat', tagClass:'tag-treat'},
+  craving: {label:'craving', tagClass:'tag-craving'},
+  girls: {label:'HS/TKI time', tagClass:'tag-girls'},
+  goout: {label:'go out', tagClass:'tag-goout'},
+  sm: {label:'S&M', tagClass:'tag-sm'},
+};
+function tabRewards(){
+  const open = STATE.rewards.filter(r=>!r.claimed);
+  const claimed = STATE.rewards.filter(r=>r.claimed);
+  const balance = STATE.meta.points||0;
+  return `
+    <div class="panel-head"><div class="panel-title">reward shelf<small>write it down, earn it, then cash it in</small></div></div>
+    <div class="stat-card" style="max-width:160px;margin-bottom:14px;"><div class="stat-num">${balance}</div><div class="stat-label">points available</div></div>
+    <div class="hint" style="margin-bottom:10px;line-height:1.6;">
+      <b style="color:var(--brass);">self-treat</b> — something she buys herself. <b style="color:var(--clay);">craving</b> — a food thing that's not exactly on-plan but she wants it anyway. <b style="color:var(--sage);">HS/TKI time</b> — an afternoon with the girls. <b style="color:var(--steel);">go out</b> — an outing, dinner, event. <b style="color:var(--kuromi);">S&amp;M</b> — not bought with money at all, redeemed through them: cleared time, full attention, no phone. she earns it the same way, they just deliver it.
+    </div>
+    <div class="hint" style="margin-bottom:14px;line-height:1.7;background:var(--card2);border:1px solid var(--ink-faint);border-radius:var(--radius);padding:10px 12px;">
+      <b style="color:var(--ink);">rough point-cost guide</b> — set the actual number yourself, this is just an anchor:<br/>
+      under 50 QAR → 15–25 pts &nbsp;·&nbsp; 50–200 QAR → 30–60 pts &nbsp;·&nbsp; 200–800 QAR → 70–150 pts &nbsp;·&nbsp; 800–3000 QAR → 150–350 pts &nbsp;·&nbsp; 3000+ QAR → 400+ pts.<br/>
+      time-based rewards (S&amp;M, HS/TKI, go out) don't have a QAR price to anchor to — price them <i>higher</i> than a similar-feeling purchase would cost, since they're spending something scarcer than money: someone's actual time and attention.
+    </div>
+    <div class="form-grid">
+      <div><span class="field-label">what she wants</span><input id="rw_title" placeholder="e.g. iphone, that burger, an afternoon with no plans"/></div>
+      <div><span class="field-label">type</span><select id="rw_type">
+        <option value="treat">self-treat (money)</option>
+        <option value="craving">craving (food)</option>
+        <option value="girls">HS/TKI time</option>
+        <option value="goout">go out</option>
+        <option value="sm">S&amp;M (their time)</option>
+      </select></div>
+      <div><span class="field-label">point cost</span><input id="rw_cost" type="number" placeholder="see guide above"/></div>
+      <div><span class="field-label">real-world value (optional)</span><input id="rw_amount" placeholder="e.g. 7000 QAR"/></div>
+    </div>
+    <input id="rw_notes" placeholder="notes — why it's worth earning" style="margin-bottom:8px;"/>
+    <button class="btn" id="rw_add">+ add to shelf</button>
+    <div class="divider-mark">— — —</div>
+    <div class="panel-head"><div class="panel-title">on the shelf<small>${open.length} waiting to be earned</small></div></div>
+    ${open.length? open.map(r=>{
+      const t = REWARD_TYPES[r.type] || REWARD_TYPES.treat;
+      const pct = Math.min(100, Math.round((balance/Math.max(1,r.cost))*100));
+      const canClaim = balance >= (r.cost||0);
+      return `<div class="row" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div class="row-main">
+            <span class="tag ${t.tagClass}">${t.label}</span>
+            <span class="row-title">${escapeHtml(r.title)}</span>
+            <div class="row-meta">${r.amount? escapeHtml(r.amount)+' · ':''}${r.cost||0} pts ${r.notes? '· '+escapeHtml(r.notes):''}</div>
+          </div>
+          <div class="row-actions">
+            <button class="btn" style="${canClaim?'':'opacity:.4;cursor:not-allowed;'}" data-claim="${r.id}" ${canClaim?'':'disabled'}>redeem</button>
+            <button class="btn-danger" data-delrw="${r.id}">del</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+          <div class="reward-bar-track"><div class="reward-bar-fill" style="width:${pct}%;"></div></div>
+          <div class="hint" style="white-space:nowrap;">${balance}/${r.cost||0} pts</div>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty">nothing on the shelf yet — add something worth working toward</div>`}
+    ${claimed.length? `
+      <div class="divider-mark">— — —</div>
+      <div class="panel-head"><div class="panel-title">earned<small>${claimed.length} redeemed</small></div></div>
+      ${claimed.map(r=>{
+        const t = REWARD_TYPES[r.type] || REWARD_TYPES.treat;
+        return `<div class="row" style="opacity:.55;">
+          <div class="row-main"><span class="tag ${t.tagClass}">${t.label}</span><span class="row-title">${escapeHtml(r.title)}</span><div class="row-meta">redeemed ${r.claimedAt||''}</div></div>
+          <button class="btn-danger" data-delrw="${r.id}">del</button>
+        </div>`;
+      }).join('')}
+    ` : ''}
+  `;
+}
+
+/* ================= PLAY ================= */
+function initMatchGame(){
+  const pairs = [...SWATCH_COLORS, ...SWATCH_COLORS];
+  for(let i=pairs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pairs[i],pairs[j]]=[pairs[j],pairs[i]]; }
+  matchDeck = pairs.map((c,i)=>({id:i, color:c, flipped:false, matched:false}));
+  matchFlipped = []; matchMoves = 0; matchLock = false; matchWon = false;
+}
+function tabPlay(){
+  if(playGame==='match' && matchDeck.length===0) initMatchGame();
+  return `
+    <div class="panel-head"><div class="panel-title">the break room<small>for when the desk needs a minute</small></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="toggle-btn ${playGame==='match'?'active':''}" data-play="match">swatch match</button>
+      <button class="toggle-btn ${playGame==='petals'?'active':''}" data-play="petals">petal catch</button>
+      <button class="toggle-btn ${playGame==='doodle'?'active':''}" data-play="doodle">doodle pad</button>
+    </div>
+    ${playGame==='match' ? renderMatchGame() : playGame==='petals' ? renderPetalGame() : renderDoodleGame()}
+  `;
+}
+
+function renderMatchGame(){
+  return `
+    <div class="hint" style="margin-bottom:10px;">flip two swatches at a time — match the pairs.</div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+      <div class="stat-card" style="max-width:110px;"><div class="stat-num">${matchMoves}</div><div class="stat-label">moves</div></div>
+      <div class="stat-card" style="max-width:110px;"><div class="stat-num">${STATE.games.matchBest ?? '—'}</div><div class="stat-label">best</div></div>
+      <button class="btn-ghost" id="match_new">new game</button>
+    </div>
+    ${matchWon? `<div class="hint" style="color:var(--sage);margin-bottom:10px;">✿ matched everything in ${matchMoves} moves — nice.</div>` : ''}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;">
+      ${matchDeck.map(c=>`
+        <div data-card="${c.id}" style="aspect-ratio:1;border-radius:var(--radius);cursor:pointer;border:1.5px solid var(--ink-faint);display:flex;align-items:center;justify-content:center;background:${(c.flipped||c.matched)?c.color:'var(--card2)'};transition:.15s;${c.matched?'opacity:.4;':''}">
+          ${!(c.flipped||c.matched) ? '<span style="color:var(--ink-faint);font-size:16px;">✿</span>' : ''}
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function renderPetalGame(){
+  return `
+    <div class="hint" style="margin-bottom:10px;">move your mouse (or finger) over the canvas to slide the basket. 30 seconds, catch what you can.</div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+      <div class="stat-card" style="max-width:110px;"><div class="stat-num" id="petal_score">0</div><div class="stat-label">score</div></div>
+      <div class="stat-card" style="max-width:110px;"><div class="stat-num" id="petal_time">30</div><div class="stat-label">seconds</div></div>
+      <div class="stat-card" style="max-width:110px;"><div class="stat-num">${STATE.games.petalHigh||0}</div><div class="stat-label">high score</div></div>
+      <button class="btn" id="petal_start">start</button>
+      <button class="btn-ghost" id="petal_reset">reset</button>
+    </div>
+    <canvas id="petal_canvas" width="360" height="320" style="background:#1f1822;border:1.5px solid var(--ink-faint);border-radius:var(--radius);max-width:100%;touch-action:none;display:block;"></canvas>
+  `;
+}
+
+function drawPetalFrame(canvas){
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#1f1822';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  const petalColors = ['#dd8f9a','#93ac7c','#c7a55e','#d97fa8'];
+  petalItems.forEach((p,i)=>{
+    ctx.fillStyle = petalColors[i % petalColors.length];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 7, 0, Math.PI*2);
+    ctx.fill();
+  });
+  ctx.fillStyle = '#f1e7eb';
+  ctx.fillRect(petalBasketX-28, canvas.height-16, 56, 10);
+}
+
+function checkMatchWin(){
+  if(matchDeck.every(c=>c.matched)){
+    matchWon = true;
+    if(STATE.games.matchBest===null || matchMoves < STATE.games.matchBest){
+      STATE.games.matchBest = matchMoves;
+      saveKey('games', STATE.games);
+    }
+    bump(5);
+  }
+}
+
+function startPetalGame(canvas){
+  petalScore = 0; petalTimeLeft = 30; petalItems = []; petalBasketX = canvas.width/2; petalRunning = true;
+  const scoreEl = document.getElementById('petal_score'); if(scoreEl) scoreEl.textContent = '0';
+  const timeEl = document.getElementById('petal_time'); if(timeEl) timeEl.textContent = '30';
+  const startBtn = document.getElementById('petal_start'); if(startBtn) startBtn.textContent = 'stop';
+  canvas.onmousemove = (e)=>{ const r=canvas.getBoundingClientRect(); petalBasketX = (e.clientX-r.left)*(canvas.width/r.width); };
+  canvas.ontouchmove = (e)=>{ const r=canvas.getBoundingClientRect(); const t=e.touches[0]; petalBasketX = (t.clientX-r.left)*(canvas.width/r.width); e.preventDefault(); };
+  petalIntervalId = setInterval(()=>{
+    petalItems.push({x: Math.random()*(canvas.width-16)+8, y:-10, speed: 1.4+Math.random()*1.8});
+  }, 550);
+  petalTimerId = setInterval(()=>{
+    petalTimeLeft--;
+    const t = document.getElementById('petal_time'); if(t) t.textContent = petalTimeLeft;
+    if(petalTimeLeft<=0) endPetalGame(canvas);
+  }, 1000);
+  function loop(){
+    if(!petalRunning) return;
+    petalItems.forEach(p=> p.y += p.speed);
+    for(let i=petalItems.length-1;i>=0;i--){
+      const p = petalItems[i];
+      if(p.y > canvas.height-24 && p.y < canvas.height-4 && Math.abs(p.x-petalBasketX) < 30){
+        petalItems.splice(i,1); petalScore++;
+        const s = document.getElementById('petal_score'); if(s) s.textContent = petalScore;
+        continue;
+      }
+      if(p.y > canvas.height+10){ petalItems.splice(i,1); }
+    }
+    drawPetalFrame(canvas);
+    petalRAF = requestAnimationFrame(loop);
+  }
+  loop();
+}
+function endPetalGame(canvas){
+  petalRunning = false;
+  if(petalIntervalId){ clearInterval(petalIntervalId); petalIntervalId=null; }
+  if(petalTimerId){ clearInterval(petalTimerId); petalTimerId=null; }
+  if(petalRAF){ cancelAnimationFrame(petalRAF); petalRAF=null; }
+  if(petalScore > (STATE.games.petalHigh||0)){ STATE.games.petalHigh = petalScore; saveKey('games', STATE.games); }
+  bump(4);
+  const startBtn = document.getElementById('petal_start'); if(startBtn) startBtn.textContent = 'start';
+}
+
+function renderDoodleGame(){
+  const colors = ['#7a2536','#dd8f9a','#93ac7c','#c98a5e','#c7a55e','#d97fa8','#f1e7eb'];
+  return `
+    <div class="hint" style="margin-bottom:10px;">a blank sketchpad for when your brain needs to doodle instead of draft.</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+      ${colors.map(c=>`<div data-doodlecolor="${c}" style="width:22px;height:22px;border-radius:50%;background:${c};cursor:pointer;border:2px solid ${c===doodleColor?'var(--ink)':'transparent'};"></div>`).join('')}
+      <button class="btn-ghost" id="doodle_clear">clear</button>
+    </div>
+    <canvas id="doodle_canvas" width="500" height="320" style="background:var(--card2);border:1.5px solid var(--ink-faint);border-radius:var(--radius);max-width:100%;touch-action:none;cursor:crosshair;"></canvas>
+  `;
+}
+
+function wireDoodle(canvas){
+  const ctx = canvas.getContext('2d');
+  ctx.lineJoin='round'; ctx.lineCap='round'; ctx.lineWidth=4;
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.touches? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches? e.touches[0].clientY : e.clientY) - r.top;
+    return {x: cx*(canvas.width/r.width), y: cy*(canvas.height/r.height)};
+  }
+  function start(e){ doodleDrawing=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!doodleDrawing) return; const p=pos(e); ctx.strokeStyle=doodleColor; ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+  function stop(){ doodleDrawing=false; }
+  canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', stop);
+  canvas.addEventListener('touchstart', start); canvas.addEventListener('touchmove', move); canvas.addEventListener('touchend', stop);
+}
+
+/* ================= ALERTS ================= */
+function tabAlerts(){
+  return `
+    <div class="panel-head"><div class="panel-title">phone push alerts<small>real notifications, not just in-app</small></div></div>
+    <div class="hint" style="line-height:1.75;">
+      this is a static page, so it can't push to a phone on its own. the reliable path:<br/><br/>
+      <b style="color:var(--blueprint-deep);">1.</b> a small script hosted on GitHub, run on a schedule via GitHub Actions, reads due dates and fires a real push via the Web Push API — same pattern as the trading alert scanner.<br/>
+      <b style="color:var(--blueprint-deep);">2.</b> she installs it as a PWA once (add to home screen), approves notification permission one time.<br/>
+      <b style="color:var(--blueprint-deep);">3.</b> from then on it checks due dates on a timer and pushes anything due soon straight to her lock screen.<br/><br/>
+      ask in chat to scaffold that repo and I'll generate the actual files, VAPID key steps, and deploy instructions.
+    </div>
+    <div class="divider-mark">— — —</div>
+    <div class="hint">everything on this page lives in your private storage tied to your account — it'll be here next time, no login needed.</div>
+  `;
+}
+
+/* ---------------- utils ---------------- */
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+/* ---------------- auto-build + print ---------------- */
+function autoBuildBoard(board){
+  const proj = (board.project||'').trim().toLowerCase();
+  if(!proj) return false;
+  const renders = STATE.renders.filter(r=>(r.project||'').trim().toLowerCase()===proj);
+  const materials = STATE.materials.filter(m=>(m.project||'').trim().toLowerCase()===proj);
+  const dates = STATE.assignments.filter(a=>(a.title||'').trim().toLowerCase().includes(proj) || proj.includes((a.title||'').trim().toLowerCase()));
+  const sections = [];
+  if(renders.length){
+    sections.push({heading:'Renders', content: renders.map(r=>`${r.title}${r.version? ' ('+r.version+')':''}`).join('\n'), imageUrl: (renders.find(r=>r.image)||{}).image || ''});
+  }
+  if(materials.length){
+    sections.push({heading:'Materials & Finishes', content: materials.map(m=>`${m.name} — ${m.category||'finish'}${m.color? ' ('+m.color+')':''}`).join('\n')});
+  }
+  if(dates.length){
+    sections.push({heading:'Key Dates', content: dates.map(a=>`${a.title}: ${a.due||'no date'}${a.critique?' [critique]':''}`).join('\n')});
+  }
+  if(!sections.length) return false;
+  board.sections = sections;
+  return true;
+}
+
+function printBoard(boardId){
+  document.querySelectorAll('.board-canvas').forEach(el=>{
+    if(el.dataset.board !== boardId) el.classList.add('print-hide'); else el.classList.remove('print-hide');
+  });
+  window.print();
+  setTimeout(()=>{ document.querySelectorAll('.board-canvas').forEach(el=>el.classList.remove('print-hide')); }, 400);
+}
+
+/* ---------------- convert widget ---------------- */
+function wireConvert(el){
+  const ft = el.querySelector('#cv_ft'), inch = el.querySelector('#cv_in'), cm = el.querySelector('#cv_cm'), out = el.querySelector('#cv_result');
+  if(!ft) return;
+  function fromImperial(){
+    const f = parseFloat(ft.value)||0, i = parseFloat(inch.value)||0;
+    const totalIn = f*12+i;
+    if(totalIn>0){ out.textContent = (totalIn*2.54).toFixed(1)+' cm'; cm.value=''; }
+  }
+  function fromMetric(){
+    const c = parseFloat(cm.value)||0;
+    if(c>0){ const totalIn = c/2.54; const f = Math.floor(totalIn/12); const i = (totalIn-f*12).toFixed(1); out.textContent = f+"' "+i+'"'; ft.value=''; inch.value=''; }
+  }
+  ft.addEventListener('input', fromImperial); inch.addEventListener('input', fromImperial);
+  cm.addEventListener('input', fromMetric);
+}
+
+/* ---------------- wiring ---------------- */
+function wireTab(){
+  const el = document.getElementById('tabContent');
+
+  if(activeTab==='dash'){
+    wireConvert(el);
+    pomoUpdateDisplay();
+    el.querySelector('#pomo_25')?.addEventListener('click', ()=>{ if(pomoRunning) return; pomoDuration=25*60; pomoSeconds=25*60; pomoUpdateDisplay(); });
+    el.querySelector('#pomo_5')?.addEventListener('click', ()=>{ if(pomoRunning) return; pomoDuration=5*60; pomoSeconds=5*60; pomoUpdateDisplay(); });
+    el.querySelector('#pomo_start')?.addEventListener('click', ()=>{
+      if(pomoRunning){ clearInterval(pomoTimer); pomoTimer=null; pomoRunning=false; }
+      else{ pomoRunning=true; pomoTimer=setInterval(pomoTick,1000); }
+      pomoUpdateDisplay();
+    });
+    el.querySelector('#pomo_reset')?.addEventListener('click', ()=>{ clearInterval(pomoTimer); pomoTimer=null; pomoRunning=false; pomoSeconds=pomoDuration; pomoUpdateDisplay(); });
+    el.querySelector('#sc_add')?.addEventListener('click', async ()=>{
+      const course = el.querySelector('#sc_course').value.trim(); if(!course) return;
+      STATE.schedule.push({id:uid(), day:el.querySelector('#sc_day').value, time:el.querySelector('#sc_time').value.trim(), course, loc:el.querySelector('#sc_loc').value.trim()});
+      await saveKey('schedule', STATE.schedule); renderTab();
+    });
+    el.querySelectorAll('[data-delsc]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.schedule = STATE.schedule.filter(x=>x.id!==b.dataset.delsc);
+      await saveKey('schedule', STATE.schedule); renderTab();
+    }));
+    el.querySelector('#wo_add')?.addEventListener('click', async ()=>{
+      const activity = el.querySelector('#wo_activity').value.trim(); if(!activity) return;
+      STATE.workouts.unshift({id:uid(), activity, date:el.querySelector('#wo_date').value||todayISO(), duration:el.querySelector('#wo_duration').value});
+      await saveKey('workouts', STATE.workouts); bump(6); renderTab();
+    });
+    el.querySelectorAll('[data-delwo]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.workouts = STATE.workouts.filter(x=>x.id!==b.dataset.delwo);
+      await saveKey('workouts', STATE.workouts); renderTab();
+    }));
+  }
+
+  if(activeTab==='assignments'){
+    el.querySelector('#a_type_studio')?.addEventListener('click', ()=>{ a_type_val='studio'; renderTab(); });
+    el.querySelector('#a_type_hw')?.addEventListener('click', ()=>{ a_type_val='homework'; renderTab(); });
+    el.querySelector('#a_add')?.addEventListener('click', async ()=>{
+      const title = el.querySelector('#a_title').value.trim(); if(!title) return;
+      const stageEl = el.querySelector('#a_stage');
+      STATE.assignments.push({id:uid(), title, course:el.querySelector('#a_course').value.trim(), type:a_type_val, stage: stageEl? stageEl.value : '', due:el.querySelector('#a_due').value, critique:el.querySelector('#a_crit').checked, status:'open'});
+      await saveKey('assignments', STATE.assignments); bump(5); renderTab();
+    });
+    el.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click', async ()=>{
+      const a = STATE.assignments.find(x=>x.id===b.dataset.done); if(!a) return;
+      const daysEarly = a.due ? daysUntil(a.due) : null;
+      const bonus = (daysEarly && daysEarly>0) ? Math.min(25, daysEarly*5) : 0;
+      a.status='done'; a.bonusEarned = bonus;
+      await saveKey('assignments', STATE.assignments); bump(8+bonus); renderTab();
+    }));
+    el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.assignments = STATE.assignments.filter(x=>x.id!==b.dataset.del);
+      await saveKey('assignments', STATE.assignments); renderTab();
+    }));
+  }
+
+  if(activeTab==='timeline'){
+    el.querySelector('#g_add')?.addEventListener('click', async ()=>{
+      const course = el.querySelector('#g_course').value.trim(); if(!course) return;
+      STATE.grades.push({id:uid(), course, grade:el.querySelector('#g_grade').value, credits:el.querySelector('#g_credits').value});
+      await saveKey('grades', STATE.grades); renderTab();
+    });
+    el.querySelectorAll('[data-delg]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.grades = STATE.grades.filter(x=>x.id!==b.dataset.delg);
+      await saveKey('grades', STATE.grades); renderTab();
+    }));
+  }
+
+  if(activeTab==='materials'){
+    el.querySelector('#m_add')?.addEventListener('click', async ()=>{
+      const name = el.querySelector('#m_name').value.trim(); if(!name) return;
+      STATE.materials.push({id:uid(), name, category:el.querySelector('#m_cat').value.trim(), color:el.querySelector('#m_color').value.trim(), project:el.querySelector('#m_project').value.trim(), notes:el.querySelector('#m_notes').value.trim()});
+      await saveKey('materials', STATE.materials); bump(3); renderTab();
+    });
+    el.querySelectorAll('[data-delm]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.materials = STATE.materials.filter(x=>x.id!==b.dataset.delm);
+      await saveKey('materials', STATE.materials); renderTab();
+    }));
+    el.querySelector('#ct_add')?.addEventListener('click', async ()=>{
+      const name = el.querySelector('#ct_name').value.trim(); if(!name) return;
+      STATE.contacts.push({id:uid(), name, role:el.querySelector('#ct_role').value.trim(), contact:el.querySelector('#ct_contact').value.trim()});
+      await saveKey('contacts', STATE.contacts); renderTab();
+    });
+    el.querySelectorAll('[data-delct]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.contacts = STATE.contacts.filter(x=>x.id!==b.dataset.delct);
+      await saveKey('contacts', STATE.contacts); renderTab();
+    }));
+  }
+
+  if(activeTab==='renders'){
+    pendingRenderImg = null;
+    wireImageInput(el.querySelector('#r_pastebox'), el.querySelector('#r_file'), el.querySelector('#r_preview'), el.querySelector('#r_placeholder'), el.querySelector('#r_clear'), (data)=>{ pendingRenderImg = data; });
+    el.querySelector('#r_add')?.addEventListener('click', async ()=>{
+      const title = el.querySelector('#r_title').value.trim(); if(!title) return;
+      STATE.renders.push({id:uid(), title, project:el.querySelector('#r_project').value.trim(), room:el.querySelector('#r_room').value.trim(), style:el.querySelector('#r_style').value.trim(), version:el.querySelector('#r_version').value.trim(), url:el.querySelector('#r_url').value.trim(), image: pendingRenderImg});
+      await saveKey('renders', STATE.renders); bump(4); renderTab();
+    });
+    el.querySelectorAll('[data-delr]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.renders = STATE.renders.filter(x=>x.id!==b.dataset.delr);
+      await saveKey('renders', STATE.renders); renderTab();
+    }));
+    el.querySelector('#pq_add')?.addEventListener('click', async ()=>{
+      const item = el.querySelector('#pq_item').value.trim(); if(!item) return;
+      STATE.printqueue.push({id:uid(), item, project:el.querySelector('#pq_project').value.trim(), date:el.querySelector('#pq_date').value, status:'open'});
+      await saveKey('printqueue', STATE.printqueue); renderTab();
+    });
+    el.querySelectorAll('[data-doneq]').forEach(b=>b.addEventListener('click', async ()=>{
+      const q = STATE.printqueue.find(x=>x.id===b.dataset.doneq); if(q) q.status='done';
+      await saveKey('printqueue', STATE.printqueue); renderTab();
+    }));
+    el.querySelectorAll('[data-delq]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.printqueue = STATE.printqueue.filter(x=>x.id!==b.dataset.delq);
+      await saveKey('printqueue', STATE.printqueue); renderTab();
+    }));
+  }
+
+  if(activeTab==='boards'){
+    el.querySelector('#b_add')?.addEventListener('click', async ()=>{
+      const title = el.querySelector('#b_title').value.trim(); if(!title) return;
+      STATE.boards.push({id:uid(), title, project:el.querySelector('#b_project').value.trim(), type:el.querySelector('#b_type').value, sections:[]});
+      await saveKey('boards', STATE.boards); bump(6); renderTab();
+    });
+    STATE.boards.forEach(b=>{
+      wireImageInput(
+        document.getElementById('bp_'+b.id), document.getElementById('bp_file_'+b.id), document.getElementById('bp_img_'+b.id),
+        document.getElementById('bp_ph_'+b.id), document.getElementById('bp_clear_'+b.id),
+        (data)=>{ pendingBoardImg[b.id] = data; }
+      );
+    });
+    el.querySelectorAll('[data-addsec]').forEach(b=>b.addEventListener('click', async ()=>{
+      const bid = b.dataset.addsec;
+      const board = STATE.boards.find(x=>x.id===bid);
+      const heading = document.querySelector(`[data-sh="${bid}"]`).value.trim();
+      const content = document.querySelector(`[data-sc="${bid}"]`).value.trim();
+      if(!heading) return;
+      board.sections = board.sections || [];
+      board.sections.push({heading, content, imageUrl: pendingBoardImg[bid] || ''});
+      pendingBoardImg[bid] = null;
+      await saveKey('boards', STATE.boards); renderTab();
+    }));
+    el.querySelectorAll('[data-delsec]').forEach(b=>b.addEventListener('click', async ()=>{
+      const [bid, idx] = b.dataset.delsec.split(':');
+      const board = STATE.boards.find(x=>x.id===bid);
+      board.sections.splice(parseInt(idx),1);
+      await saveKey('boards', STATE.boards); renderTab();
+    }));
+    el.querySelectorAll('[data-delb]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.boards = STATE.boards.filter(x=>x.id!==b.dataset.delb);
+      await saveKey('boards', STATE.boards); renderTab();
+    }));
+    el.querySelectorAll('[data-autobuild]').forEach(b=>b.addEventListener('click', async ()=>{
+      const board = STATE.boards.find(x=>x.id===b.dataset.autobuild);
+      const ok = autoBuildBoard(board);
+      if(ok){ await saveKey('boards', STATE.boards); bump(6); renderTab(); }
+      else alert('no matching renders, materials, or dated assignments found for project "'+(board.project||'')+'" — log some first, or check the project name matches exactly.');
+    }));
+    el.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click', ()=> printBoard(b.dataset.print)));
+  }
+
+  if(activeTab==='portfolio'){
+    el.querySelector('#p_add')?.addEventListener('click', async ()=>{
+      const title = el.querySelector('#p_title').value.trim(); if(!title) return;
+      STATE.portfolio.pieces.push({id:uid(), title, notes:el.querySelector('#p_notes').value.trim(), ready:false});
+      await saveKey('portfolio', STATE.portfolio); bump(4); renderTab();
+    });
+    el.querySelectorAll('[data-ready]').forEach(cb=>cb.addEventListener('change', async ()=>{
+      const p = STATE.portfolio.pieces.find(x=>x.id===cb.dataset.ready); p.ready = cb.checked;
+      await saveKey('portfolio', STATE.portfolio); renderTab();
+    }));
+    el.querySelectorAll('[data-delp]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.portfolio.pieces = STATE.portfolio.pieces.filter(x=>x.id!==b.dataset.delp);
+      await saveKey('portfolio', STATE.portfolio); renderTab();
+    }));
+    el.querySelector('#s_add')?.addEventListener('click', async ()=>{
+      const idea = el.querySelector('#s_idea').value.trim(); if(!idea) return;
+      STATE.portfolio.posts.push({id:uid(), idea, platform:el.querySelector('#s_platform').value.trim(), date:el.querySelector('#s_date').value});
+      await saveKey('portfolio', STATE.portfolio); bump(3); renderTab();
+    });
+    el.querySelectorAll('[data-dels]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.portfolio.posts = STATE.portfolio.posts.filter(x=>x.id!==b.dataset.dels);
+      await saveKey('portfolio', STATE.portfolio); renderTab();
+    }));
+  }
+
+  if(activeTab==='budget'){
+    el.querySelector('#bu_add')?.addEventListener('click', async ()=>{
+      const item = el.querySelector('#bu_item').value.trim(); if(!item) return;
+      STATE.budget.push({id:uid(), item, project:el.querySelector('#bu_project').value.trim(), category:el.querySelector('#bu_cat').value.trim(), cost:el.querySelector('#bu_cost').value});
+      await saveKey('budget', STATE.budget); bump(2); renderTab();
+    });
+    el.querySelectorAll('[data-delbu]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.budget = STATE.budget.filter(x=>x.id!==b.dataset.delbu);
+      await saveKey('budget', STATE.budget); renderTab();
+    }));
+  }
+
+  if(activeTab==='rewards'){
+    el.querySelector('#rw_add')?.addEventListener('click', async ()=>{
+      const title = el.querySelector('#rw_title').value.trim(); if(!title) return;
+      STATE.rewards.push({
+        id:uid(), title, type:el.querySelector('#rw_type').value,
+        cost: parseInt(el.querySelector('#rw_cost').value)||0,
+        amount: el.querySelector('#rw_amount').value.trim(),
+        notes: el.querySelector('#rw_notes').value.trim(),
+        claimed:false, claimedAt:null
+      });
+      await saveKey('rewards', STATE.rewards); renderTab();
+    });
+    el.querySelectorAll('[data-claim]').forEach(b=>b.addEventListener('click', async ()=>{
+      const r = STATE.rewards.find(x=>x.id===b.dataset.claim); if(!r) return;
+      if((STATE.meta.points||0) < (r.cost||0)) return;
+      STATE.meta.points = (STATE.meta.points||0) - (r.cost||0);
+      r.claimed = true; r.claimedAt = todayISO();
+      await saveKey('meta', STATE.meta); await saveKey('rewards', STATE.rewards);
+      renderMascot(); renderTab();
+    }));
+    el.querySelectorAll('[data-delrw]').forEach(b=>b.addEventListener('click', async ()=>{
+      STATE.rewards = STATE.rewards.filter(x=>x.id!==b.dataset.delrw);
+      await saveKey('rewards', STATE.rewards); renderTab();
+    }));
+  }
+
+  if(activeTab==='play'){
+    el.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', ()=>{ playGame = b.dataset.play; renderTab(); }));
+
+    if(playGame==='match'){
+      el.querySelector('#match_new')?.addEventListener('click', ()=>{ initMatchGame(); renderTab(); });
+      el.querySelectorAll('[data-card]').forEach(card=>card.addEventListener('click', ()=>{
+        if(matchLock) return;
+        const id = parseInt(card.dataset.card);
+        const c = matchDeck.find(x=>x.id===id);
+        if(!c || c.flipped || c.matched) return;
+        c.flipped = true; matchFlipped.push(c);
+        if(matchFlipped.length===2){
+          matchMoves++; matchLock = true;
+          renderTab();
+          setTimeout(()=>{
+            const [a,b2] = matchFlipped;
+            if(a.color===b2.color){ a.matched=true; b2.matched=true; }
+            else { a.flipped=false; b2.flipped=false; }
+            matchFlipped = []; matchLock = false;
+            checkMatchWin();
+            renderTab();
+          }, 650);
+        } else {
+          renderTab();
+        }
+      }));
+    }
+
+    if(playGame==='petals'){
+      const canvas = document.getElementById('petal_canvas');
+      if(canvas && !petalRunning){ petalBasketX = canvas.width/2; petalItems=[]; drawPetalFrame(canvas); }
+      el.querySelector('#petal_start')?.addEventListener('click', ()=>{
+        if(!canvas) return;
+        if(petalRunning){ endPetalGame(canvas); drawPetalFrame(canvas); }
+        else{ startPetalGame(canvas); }
+      });
+      el.querySelector('#petal_reset')?.addEventListener('click', ()=>{
+        if(!canvas) return;
+        endPetalGame(canvas);
+        petalScore = 0; petalTimeLeft = 30; petalItems = []; petalBasketX = canvas.width/2;
+        const scoreEl = document.getElementById('petal_score'); if(scoreEl) scoreEl.textContent = '0';
+        const timeEl = document.getElementById('petal_time'); if(timeEl) timeEl.textContent = '30';
+        drawPetalFrame(canvas);
+      });
+    }
+
+    if(playGame==='doodle'){
+      const canvas = document.getElementById('doodle_canvas');
+      if(canvas) wireDoodle(canvas);
+      el.querySelectorAll('[data-doodlecolor]').forEach(sw=>sw.addEventListener('click', ()=>{ doodleColor = sw.dataset.doodlecolor; renderTab(); }));
+      el.querySelector('#doodle_clear')?.addEventListener('click', ()=>{ const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); });
+    }
+  }
+
+  if(activeTab==='alerts'){}
+}
+
+boot();
+</script>
